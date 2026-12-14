@@ -54,9 +54,9 @@ class LoginActivity : AppCompatActivity() {
             }
 
             // Ambil data user dari SharedPreferences (tersimpan saat verifikasi OTP)
-            val sharedPreferences = getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
-            val savedUsername = sharedPreferences.getString("KEY_USERNAME", "farhan_user")
-            val savedPassword = sharedPreferences.getString("KEY_PASSWORD", "password123")
+            val sharedPreferences = getSharedPreferences(UserPrefs.NAME, Context.MODE_PRIVATE)
+            val savedUsername = sharedPreferences.getString(UserPrefs.KEY_USERNAME, "farhan_user")
+            val savedPassword = sharedPreferences.getString(UserPrefs.KEY_PASSWORD, "password123")
 
             // Aturan Autentikasi:
             // a. Jika input username == password, maka langsung Boleh Login.
@@ -65,6 +65,8 @@ class LoginActivity : AppCompatActivity() {
             val isRuleB = (inputUsername == savedUsername && inputPassword == savedPassword)
 
             if (isRuleA || isRuleB) {
+                // Simpan sesi agar Splash langsung membuka Beranda di pembukaan berikutnya
+                SessionManager(this).setLoggedIn(true)
                 Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
                 val intent = Intent(this, BerandaActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

@@ -42,7 +42,8 @@ class SplashActivity : AppCompatActivity() {
                     finish()
                 }
                 else -> {
-                    startActivity(Intent(this, LoginActivity::class.java))
+                    // Sudah pernah lihat onboarding tapi belum login -> halaman Welcome
+                    startActivity(Intent(this, MainActivity::class.java))
                     finish()
                 }
             }

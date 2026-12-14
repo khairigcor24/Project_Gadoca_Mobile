@@ -51,12 +51,12 @@ class OnboardingActivity : AppCompatActivity() {
                     binding.btnOnboardingNext.text = "Mulai Sekarang →"
                 }
             } else {
-                navigateToLogin()
+                navigateToWelcome()
             }
         }
 
         binding.tvSkip.setOnClickListener {
-            navigateToLogin()
+            navigateToWelcome()
         }
     }
 
@@ -65,9 +65,10 @@ class OnboardingActivity : AppCompatActivity() {
         binding.tvOnboardingDesc.text = descriptions[currentIndex]
     }
 
-    private fun navigateToLogin() {
+    private fun navigateToWelcome() {
         sessionManager.setOnboardingShown(true)
-        val intent = Intent(this, LoginActivity::class.java)
+        // Onboarding selesai -> halaman Welcome (Daftar / Masuk / Kunjungi Web)
+        val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)
         finish()
     }

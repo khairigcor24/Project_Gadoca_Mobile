@@ -1,5 +1,6 @@
 package com.example.project_farhangadoca_mobilee
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -58,6 +59,15 @@ class OtpVerificationActivity : AppCompatActivity() {
                         val response = SupabaseClient.apiService.registerUser(userRequest)
                         if (response.isSuccessful) {
                             withContext(Dispatchers.Main) {
+                                // Simpan akun di perangkat agar bisa dipakai di halaman Login & Profil
+                                getSharedPreferences(UserPrefs.NAME, Context.MODE_PRIVATE).edit()
+                                    .putString(UserPrefs.KEY_USERNAME, regUsername)
+                                    .putString(UserPrefs.KEY_PASSWORD, regPassword)
+                                    .putString(UserPrefs.KEY_NAME, regName)
+                                    .putString(UserPrefs.KEY_PHONE, regPhone)
+                                    .putString(UserPrefs.KEY_EMAIL, "$regUsername@gadoca.com")
+                                    .apply()
+
                                 Toast.makeText(this@OtpVerificationActivity, "Registrasi berhasil disimpan ke Supabase!", Toast.LENGTH_LONG).show()
 
                                 val intent = Intent(this@OtpVerificationActivity, LoginActivity::class.java).apply {
