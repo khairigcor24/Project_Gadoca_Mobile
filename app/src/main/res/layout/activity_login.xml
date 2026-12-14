@@ -12,7 +12,8 @@
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbarLogin"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
         android:background="@color/gadoca_surface"
         app:title="Selamat kembali"
         app:titleTextColor="@color/gadoca_text_dark"

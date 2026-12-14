@@ -1,6 +1,7 @@
 package com.example.project_farhangadoca_mobilee
 
 import android.os.Bundle
+import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Toast
@@ -34,6 +35,15 @@ class MenuCrudActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.toolbarMenuCrud) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            insets
+        }
+
+        // Geser tombol tambah di atas navigation bar sistem
+        ViewCompat.setOnApplyWindowInsetsListener(binding.fabAddMenu) { v, insets ->
+            val bottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
+            (v.layoutParams as ViewGroup.MarginLayoutParams).bottomMargin =
+                bottom + (20 * resources.displayMetrics.density).toInt()
+            v.requestLayout()
             insets
         }
 
