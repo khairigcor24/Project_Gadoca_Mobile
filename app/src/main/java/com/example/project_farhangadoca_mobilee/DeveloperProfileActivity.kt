@@ -1,5 +1,6 @@
 package com.example.project_farhangadoca_mobilee
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -39,6 +40,23 @@ class DeveloperProfileActivity : AppCompatActivity() {
             onBackPressedDispatcher.onBackPressed()
         }
 
+        // Menu akun -> halaman-halaman baru
+        binding.rowEditProfil.setOnClickListener {
+            startActivity(Intent(this, EditProfilActivity::class.java))
+        }
+        binding.rowPromo.setOnClickListener {
+            startActivity(Intent(this, PromoActivity::class.java))
+        }
+        binding.rowNotifikasi.setOnClickListener {
+            startActivity(Intent(this, NotifikasiActivity::class.java))
+        }
+        binding.rowAdmin.setOnClickListener {
+            startActivity(Intent(this, AdminDashboardActivity::class.java))
+        }
+        binding.rowWeb.setOnClickListener {
+            startActivity(Intent(this, WebActivity::class.java))
+        }
+
         // Logout button click with confirmation dialog
         binding.btnLogout.setOnClickListener {
             MaterialAlertDialogBuilder(this)
@@ -54,5 +72,15 @@ class DeveloperProfileActivity : AppCompatActivity() {
                 .setNegativeButton("Tidak", null)
                 .show()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Tampilkan data akun terbaru (bisa berubah dari halaman Edit Profil)
+        val prefs = getSharedPreferences(UserPrefs.NAME, Context.MODE_PRIVATE)
+        val name = prefs.getString(UserPrefs.KEY_NAME, null).orEmpty().ifBlank { "Pengguna Gadoca" }
+        val email = prefs.getString(UserPrefs.KEY_EMAIL, null).orEmpty().ifBlank { "Belum mengisi email" }
+        binding.tvAccountName.text = name
+        binding.tvAccountEmail.text = email
     }
 }

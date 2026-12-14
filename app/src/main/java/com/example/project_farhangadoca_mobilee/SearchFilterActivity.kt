@@ -53,5 +53,9 @@ class SearchFilterActivity : AppCompatActivity() {
             startActivity(Intent(this, OrderActivity::class.java))
             finish()
         }
+
+        binding.tabAkun.setOnClickListener {
+            startActivity(Intent(this, DeveloperProfileActivity::class.java))
+        }
     }
 }
