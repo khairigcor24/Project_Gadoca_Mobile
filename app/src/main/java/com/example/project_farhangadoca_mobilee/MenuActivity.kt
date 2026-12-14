@@ -60,6 +60,18 @@ class MenuActivity : AppCompatActivity() {
             startActivity(Intent(this, OrderActivity::class.java))
         }
         binding.btnScanTable.setOnClickListener { scanTableQr() }
+        binding.ivNotification.setOnClickListener {
+            startActivity(Intent(this, NotifikasiActivity::class.java))
+        }
+
+        // Kolom pencarian -> halaman Cari & Filter
+        binding.etSearch.apply {
+            isFocusable = false
+            isCursorVisible = false
+            setOnClickListener {
+                startActivity(Intent(this@MenuActivity, SearchFilterActivity::class.java))
+            }
+        }
         updateSelectedTable()
 
         val categoryChips = listOf(
@@ -86,6 +98,20 @@ class MenuActivity : AppCompatActivity() {
         binding.addDarkChoco.setOnClickListener {
             openOrder("DarkChoco", "Minuman · Matcha premium", 25000, R.drawable.dark)
         }
+
+        // Klik kartu produk -> halaman Detail Menu (tombol + tetap langsung ke checkout)
+        binding.productBusta.setOnClickListener {
+            openDetail("Busta", "Kopi", "Favorit pelanggan, espresso dengan susu segar.", 28000, R.drawable.busta)
+        }
+        binding.productBica.setOnClickListener {
+            openDetail("Bica", "Kopi", "Lembut dan seimbang, cocok untuk pagi hari.", 30000, R.drawable.bica)
+        }
+        binding.productButterscotch.setOnClickListener {
+            openDetail("Butterscotch", "Pastry", "Pastry renyah dipanggang setiap hari.", 24000, R.drawable.buter)
+        }
+        binding.productDarkChoco.setOnClickListener {
+            openDetail("DarkChoco", "Minuman", "Cokelat pekat dengan sentuhan matcha premium.", 25000, R.drawable.dark)
+        }
     }
 
     private fun scanTableQr() {
@@ -96,6 +122,12 @@ class MenuActivity : AppCompatActivity() {
         val tableId = orderRepository.getSelectedTableId()
         binding.tvSelectedTable.visibility = if (tableId == null) View.GONE else View.VISIBLE
         binding.tvSelectedTable.text = tableId?.let { "Meja terpilih: $it" }.orEmpty()
+    }
+
+    private fun openDetail(name: String, category: String, description: String, price: Int, imageResId: Int) {
+        startActivity(
+            DetailMenuActivity.createIntent(this, name, category, description, price, imageResId)
+        )
     }
 
     private fun openOrder(name: String, description: String, price: Int, imageResId: Int) {

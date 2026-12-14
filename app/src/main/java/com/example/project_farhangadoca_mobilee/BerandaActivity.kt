@@ -41,12 +41,15 @@ class BerandaActivity : AppCompatActivity() {
         binding.tvGreeting.text = "Selamat $greeting!"
 
         // Populate Grid using SimpleAdapter
-        val menuData = listOf(
-            mapOf("title" to "Es Kopi Gula Aren", "price" to "Rp28.000"),
-            mapOf("title" to "Cappuccino", "price" to "Rp30.000"),
-            mapOf("title" to "Butter Croissant", "price" to "Rp24.000"),
-            mapOf("title" to "Matcha Latte", "price" to "Rp32.000")
+        val favorites = listOf(
+            FavoriteMenu("Es Kopi Gula Aren", "Kopi", 28000, R.drawable.busta),
+            FavoriteMenu("Cappuccino", "Kopi", 30000, R.drawable.bica),
+            FavoriteMenu("Butter Croissant", "Pastry", 24000, R.drawable.buter),
+            FavoriteMenu("Matcha Latte", "Minuman", 32000, R.drawable.dark)
         )
+        val menuData = favorites.map {
+            mapOf("title" to it.name, "price" to "Rp%,d".format(it.price).replace(',', '.'))
+        }
         val simpleAdapter = SimpleAdapter(
             this,
             menuData,
@@ -55,12 +58,29 @@ class BerandaActivity : AppCompatActivity() {
             intArrayOf(R.id.tvGridTitle, R.id.tvGridSubtitle)
         )
         binding.gridFavorites.adapter = simpleAdapter
+        // Klik item GridView -> halaman Detail Menu
+        binding.gridFavorites.setOnItemClickListener { _, _, position, _ ->
+            val item = favorites[position]
+            startActivity(
+                DetailMenuActivity.createIntent(
+                    context = this,
+                    name = item.name,
+                    category = item.category,
+                    description = "",
+                    price = item.price,
+                    imageResId = item.imageResId
+                )
+            )
+        }
 
-        binding.cardHomePromo.setOnClickListener { openMenu() }
+        // Kartu promo -> halaman Promo & Poin (TabLayout + ListView)
+        binding.cardHomePromo.setOnClickListener {
+            startActivity(Intent(this, PromoActivity::class.java))
+        }
         binding.tvBrowseMenu.setOnClickListener { openMenu() }
         binding.tvSeeAllFavorites.setOnClickListener { openMenu() }
         binding.ivNotification.setOnClickListener {
-            startActivity(Intent(this, OrderActivity::class.java))
+            startActivity(Intent(this, NotifikasiActivity::class.java))
         }
 
         // Bottom Navigation: Click Menu Tab -> Navigate to MenuActivity
@@ -86,14 +106,10 @@ class BerandaActivity : AppCompatActivity() {
         finish()
     }
 
-    private fun openOrder(name: String, description: String, price: Int, imageResId: Int) {
-        startActivity(
-            Intent(this, OrderActivity::class.java).apply {
-                putExtra(OrderActivity.EXTRA_PRODUCT_NAME, name)
-                putExtra(OrderActivity.EXTRA_PRODUCT_DESCRIPTION, description)
-                putExtra(OrderActivity.EXTRA_PRODUCT_PRICE, price)
-                putExtra(OrderActivity.EXTRA_PRODUCT_IMAGE, imageResId)
-            }
-        )
-    }
+    private data class FavoriteMenu(
+        val name: String,
+        val category: String,
+        val price: Int,
+        val imageResId: Int
+    )
 }
