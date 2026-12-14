@@ -1,8 +1,8 @@
 package com.example.project_farhangadoca_mobilee.data.api
 
+import android.util.Log
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -12,7 +12,7 @@ object SupabaseClient {
 
     private val headerInterceptor = Interceptor { chain ->
         val originalRequest = chain.request()
-        val method = originalRequest.method
+        val method = originalRequest.method()
 
         val requestBuilder = originalRequest.newBuilder()
             .header("apikey", API_KEY)
@@ -30,8 +30,12 @@ object SupabaseClient {
         chain.proceed(requestBuilder.build())
     }
 
-    private val loggingInterceptor = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
+    private val loggingInterceptor = Interceptor { chain ->
+        val request = chain.request()
+        Log.d("SupabaseHTTP", "--> Sending request ${request.method()} to ${request.url()}")
+        val response = chain.proceed(request)
+        Log.d("SupabaseHTTP", "<-- Received response for ${response.request().url()} status ${response.code()}")
+        response
     }
 
     private val okHttpClient = OkHttpClient.Builder()
