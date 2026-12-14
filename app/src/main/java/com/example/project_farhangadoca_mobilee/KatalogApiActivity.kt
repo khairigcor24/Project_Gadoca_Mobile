@@ -49,7 +49,7 @@ class KatalogApiActivity : AppCompatActivity() {
                     context = this,
                     name = menu.nama_menu,
                     category = menu.kategori,
-                    description = menu.deskripsi,
+                    description = menu.deskripsi.orEmpty(),
                     price = menu.harga
                 )
             )

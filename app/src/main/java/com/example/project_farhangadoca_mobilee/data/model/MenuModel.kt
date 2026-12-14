@@ -5,7 +5,8 @@ data class MenuModel(
     val nama_menu: String,
     val kategori: String,
     val harga: Int,
-    val deskripsi: String,
+    // Kolom deskripsi boleh kosong (NULL) di Supabase
+    val deskripsi: String? = null,
     val gambar_url: String? = null,
     val created_at: String? = null
 )

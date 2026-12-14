@@ -26,7 +26,7 @@ class MenuCrudAdapter(
         holder.binding.tvMenuName.text = menu.nama_menu
         val rupiah = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID")).format(menu.harga)
         holder.binding.tvMenuCategory.text = "${menu.kategori} · $rupiah"
-        holder.binding.tvMenuDesc.text = menu.deskripsi
+        holder.binding.tvMenuDesc.text = menu.deskripsi.orEmpty()
 
         holder.binding.btnEditMenu.setOnClickListener { onEdit(menu) }
         holder.binding.btnDeleteMenu.setOnClickListener { onDelete(menu) }

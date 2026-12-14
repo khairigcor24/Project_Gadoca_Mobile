@@ -27,7 +27,7 @@ class KatalogAdapter(
         val menu = menus[position]
         holder.binding.tvKatalogName.text = menu.nama_menu
         holder.binding.tvKatalogCategory.text = menu.kategori
-        holder.binding.tvKatalogDesc.text = menu.deskripsi
+        holder.binding.tvKatalogDesc.text = menu.deskripsi.orEmpty()
         holder.binding.tvKatalogPrice.text =
             NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID")).format(menu.harga)
         holder.binding.root.setOnClickListener { onItemClick(menu) }
